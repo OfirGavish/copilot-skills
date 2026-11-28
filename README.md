@@ -1,6 +1,6 @@
 # Ofir's Copilot skills
 
-Seven installable skills by [Ofir Gavish](https://github.com/OfirGavish). Download **one skill ZIP** from the catalog, not GitHub's **Code > Download ZIP**, which contains the whole repository. For local, folder-based installation, copy the complete skill folder, not just its `SKILL.md`.
+Eight installable skills by [Ofir Gavish](https://github.com/OfirGavish). Download **one skill ZIP** from the catalog, not GitHub's **Code > Download ZIP**, which contains the whole repository. For local, folder-based installation, copy the complete skill folder, not just its `SKILL.md`.
 
 ## Choose a skill for your platform
 
@@ -8,7 +8,8 @@ The **Platform / agent** column lists intended hosts, not a guarantee of tool ac
 
 | Skill | Platform / agent | What it does | Download |
 |---|---|---|---|
-| [PowerPoint Transitions](.github/skills/powerpoint-transitions) | Microsoft 365 Copilot Chat, Cowork, Autopilot, Scout, Copilot Studio (Microsoft Copilot harness), and GitHub Copilot in VS Code; Microsoft Copilot Code via an explicit local-folder workflow. [Host guide](.github/skills/powerpoint-transitions/references/hosts.md) | Choose classic transitions, automatically matched objects, or both. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/powerpoint-transitions.zip) |
+| [PowerPoint Transitions — PowerPoint edition](.github/skills/powerpoint-transitions) | **Copilot in PowerPoint** | Original editor and motion workflow. Keep this edition if you already use it in PowerPoint. | [PowerPoint ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/powerpoint-transitions.zip) |
+| [PowerPoint Transitions — Portable edition](.github/skills/powerpoint-transitions-portable) | **Cowork, Microsoft Scout, Copilot Studio** (Microsoft Copilot harness), and **Microsoft 365 Copilot Chat** | Cowork-derived workflow for shared-layout Morph, explicit object pairs, and classic transitions. Uses its own editor and installs alongside the original. | [Portable ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/powerpoint-transitions-portable.zip) · [Install by host](#start-with-powerpoint-transitions) |
 | [NOVA Deck Designer — PowerPoint edition](.github/skills/nova-deck-designer) | **Copilot in PowerPoint** | Build an editable deck from four English/Hebrew, dark/light templates. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/nova-deck-designer.zip) · [Install in PowerPoint](#install-nova-in-powerpoint) |
 | [NOVA portable edition — Bilingual Multi-Template Deck Builder](.github/skills/bilingual-multi-template-deck-builder) | **Copilot Cowork, Copilot Studio (Microsoft Copilot harness), or Microsoft Scout** | Build from the same four templates outside PowerPoint. Requires native template-editing tools or Python, plus file output. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/bilingual-multi-template-deck-builder.zip) · [Install by host](#install-nova-in-cowork-copilot-studio-or-scout) |
 | [Hebrew-English Bidi](.github/skills/hebrew-english-bidi) | **Cowork and Copilot Studio** (tested in the [CAT submission](https://github.com/microsoft/cat-agent-skills/pull/388)). Scout was not validated there. The [install guide](https://github.com/OfirGavish/hebrew-english-bidi-skill#install) also covers Copilot in PowerPoint and GitHub Copilot in VS Code. | Fix mixed right-to-left and left-to-right text without reversing or translating it. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/hebrew-english-bidi.zip) |
@@ -37,17 +38,23 @@ Try: **“Use Bilingual Multi-Template Deck Builder to create a new Hebrew, ligh
 
 ## Start with PowerPoint Transitions
 
-1. Download its ZIP above and use your host's skill upload, or copy its folder into `~/.copilot/skills/` for personal use in a supporting local host.
-2. Attach a presentation and ask: **"Make the transitions in this deck follow the story."** Choose *Classic transitions only*, *Matched objects only*, or *Both*.
-3. For an example with no guessing: **"Use matched objects only. Follow the product photo and its caption into the detail slide; leave other slide transitions alone."**
+| Host | Install the right edition |
+|---|---|
+| **Copilot in PowerPoint** | Use the original **`powerpoint-transitions`**. For folder installation, extract its ZIP into a folder named `powerpoint-transitions` with `SKILL.md` directly inside. In PowerPoint's Copilot pane choose **Settings > Manage skills > Custom skills > Open skills folder**, copy that folder in, sync, refresh, and start a new chat. Existing installations need no update. |
+| **Cowork** | Upload the entire **`powerpoint-transitions-portable.zip`** via **Plugins > Add > Upload**. Start a fresh task and select `powerpoint-transitions-portable`. |
+| **Microsoft Scout** | Extract the portable ZIP's contents into `~/.copilot/skills/powerpoint-transitions-portable/` and start a new local conversation with file and Python access. Do not copy it over the original skill. |
+| **Copilot Studio** | In an agent using the Microsoft Copilot harness, select **Build > Skills > Add skill > Upload a skill**. Upload the portable ZIP and try it in a fresh **Preview** chat. |
+| **Microsoft 365 Copilot Chat** | Where personal skills are enabled, use **Agents > More agents > Add > Upload skill** and choose the portable ZIP. A returned plan is not a successful file-editing test. |
 
-The [host guide](.github/skills/powerpoint-transitions/references/hosts.md) covers Copilot Chat, Cowork, Copilot Code, Autopilot, Scout, Copilot Studio's Microsoft Copilot harness, and GitHub Copilot. File editing requires an appropriate runtime; otherwise the skill returns a plan.
+Try: **"Use PowerPoint Transitions Portable in Both mode. Follow the cards as they reflow between slides; leave slides without a meaningful match alone unless a classic transition helps. Return an editable copy."** If you don't choose a mode, the skill asks first. RTL text cleanup is separate and opt-in.
+
+The portable ZIP has local regression coverage. Earlier live Cowork, Studio, and Scout evidence was collected with the **original editor**, not this portable build; it does not certify the revised matcher or its host installation. Copilot Chat is a target in this catalog, not a platform label in the CAT submission.
 
 ## What goes in a skill?
 
 `SKILL.md` is the required entry point. Add `references/` for supporting documentation, `scripts/` for executable helpers, and `assets/` only for files the skill needs at runtime. PowerPoint Transitions includes a Python editor and a host reference but needs no assets. The NOVA builders, by contrast, ship actual `.pptx` templates in `assets/templates/`. Development tests live in source, not the installable ZIPs.
 
-The NOVA Deck Designer and Hebrew-English Bidi ZIPs retain their original enclosing-folder layout. The other five have `SKILL.md` at the ZIP root. Use the complete folder if your host expects folder installation. For a host explicitly requiring a root manifest, rezip the **contents** of the enclosing folder, including its notices.
+The NOVA Deck Designer and Hebrew-English Bidi ZIPs retain their original enclosing-folder layout. The other six have `SKILL.md` at the ZIP root. Use the complete folder if your host expects folder installation. For a host explicitly requiring a root manifest, rezip the **contents** of the enclosing folder, including its notices.
 
 ## Source snapshots and notices
 
