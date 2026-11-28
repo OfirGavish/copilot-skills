@@ -9,12 +9,31 @@ The **Platform / agent** column lists intended hosts, not a guarantee of tool ac
 | Skill | Platform / agent | What it does | Download |
 |---|---|---|---|
 | [PowerPoint Transitions](.github/skills/powerpoint-transitions) | Microsoft 365 Copilot Chat, Cowork, Autopilot, Scout, Copilot Studio (Microsoft Copilot harness), and GitHub Copilot in VS Code; Microsoft Copilot Code via an explicit local-folder workflow. [Host guide](.github/skills/powerpoint-transitions/references/hosts.md) | Choose classic transitions, automatically matched objects, or both. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/powerpoint-transitions.zip) |
-| [NOVA Deck Designer](.github/skills/nova-deck-designer) | Copilot in PowerPoint | Build an editable deck from four English/Hebrew, dark/light templates. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/nova-deck-designer.zip) |
-| [Bilingual Multi-Template Deck Builder](.github/skills/bilingual-multi-template-deck-builder) | Cowork, Copilot Studio (Microsoft Copilot harness), or Scout | Build from the same NOVA templates outside PowerPoint. Requires native template-editing tools or Python, plus file output. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/bilingual-multi-template-deck-builder.zip) |
+| [NOVA Deck Designer — PowerPoint edition](.github/skills/nova-deck-designer) | **Copilot in PowerPoint** | Build an editable deck from four English/Hebrew, dark/light templates. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/nova-deck-designer.zip) · [Install in PowerPoint](#install-nova-in-powerpoint) |
+| [NOVA portable edition — Bilingual Multi-Template Deck Builder](.github/skills/bilingual-multi-template-deck-builder) | **Copilot Cowork, Copilot Studio (Microsoft Copilot harness), or Microsoft Scout** | Build from the same four templates outside PowerPoint. Requires native template-editing tools or Python, plus file output. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/bilingual-multi-template-deck-builder.zip) · [Install by host](#install-nova-in-cowork-copilot-studio-or-scout) |
 | [Hebrew-English Bidi](.github/skills/hebrew-english-bidi) | **Cowork and Copilot Studio** (tested in the [CAT submission](https://github.com/microsoft/cat-agent-skills/pull/388)). Scout was not validated there. The [install guide](https://github.com/OfirGavish/hebrew-english-bidi-skill#install) also covers Copilot in PowerPoint and GitHub Copilot in VS Code. | Fix mixed right-to-left and left-to-right text without reversing or translating it. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/hebrew-english-bidi.zip) |
 | [Copilot Chat Recovery](.github/skills/copilot-chat-recovery) | Microsoft 365 Copilot Chat or an agent built with Agent Builder | Guides a manual Purview export, then reconstructs a transcript from the uploaded ZIP. Does not restore the chat UI. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/copilot-chat-recovery-skill.zip) |
 | [Cowork / Scout Chat Recovery](.github/skills/cowork-copilot-chat-recovery) | Cowork or Microsoft Scout | Uses authorized browser tools to assist with the Purview export, or accepts an existing export for offline reconstruction. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/cowork-copilot-chat-recovery-skill.zip) |
 | [Calendar Sync Automation](.github/skills/calendar-sync-automation) | Clawpilot with authorized browser, WorkIQ calendar tools, and scheduling | Sync Google Calendar and Outlook using ICS. Installing the skill doesn't grant calendar access. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/calendar-sync-automation.zip) |
+
+## Install NOVA in PowerPoint
+
+1. Download the [PowerPoint edition ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/nova-deck-designer.zip) and extract it. Use the `nova-deck-designer` folder that **directly contains `SKILL.md`**, along with `assets`, `references`, and `scripts`.
+2. In the **Copilot pane in PowerPoint**, open **Settings (…) > Manage skills > Custom skills**. Select **Create OneDrive folder** if needed, then **Open skills folder**.
+3. Copy the complete `nova-deck-designer` folder into that OneDrive folder. Wait for sync, select **Refresh** in **Manage skills**, and start a **new chat**.
+4. Try: **“Use NOVA Deck Designer to create a new English, dark-theme presentation from these project notes.”** Supply the notes and check that Copilot returns an editable PowerPoint file. If **Custom skills** is unavailable, see the [PowerPoint installation guide](https://github.com/OfirGavish/copilot-powerpoint-template-skill/blob/main/docs/INSTALLATION.md).
+
+## Install NOVA in Cowork, Copilot Studio, or Scout
+
+Download the [portable edition ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/bilingual-multi-template-deck-builder.zip). Its skill name is `bilingual-multi-template-deck-builder`. Use **this ZIP**, not the PowerPoint edition; it has `SKILL.md` at the archive root.
+
+| Host | Install and verify |
+|---|---|
+| **Copilot Cowork** | In **Plugins** (or **Customize**), choose **Add > Upload** and select the whole ZIP. Start a fresh task and select the installed skill. |
+| **Copilot Studio** | Open an agent built with the **Microsoft Copilot harness**. Go to **Build > Skills > Add skill > Upload a skill** and select the whole ZIP. Start a new **Preview** chat and verify that it returns a downloadable presentation before publishing. |
+| **Microsoft Scout** | For local folder installation, extract the ZIP contents into `~/.copilot/skills/bilingual-multi-template-deck-builder/`. Confirm `SKILL.md` is directly inside that folder next to `assets`, `references`, and `scripts`. Start a new session and check that Scout discovers the skill. |
+
+Try: **“Use Bilingual Multi-Template Deck Builder to create a new Hebrew, light-theme deck from these notes. Return the editable PowerPoint file.”** All four templates are included; do not install just the Markdown file. See the [portable guide](.github/skills/bilingual-multi-template-deck-builder/README.md#install-the-complete-package) for runtime requirements and troubleshooting.
 
 ## Start with PowerPoint Transitions
 
