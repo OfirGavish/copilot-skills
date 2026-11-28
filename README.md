@@ -2,15 +2,19 @@
 
 Seven installable skills by [Ofir Gavish](https://github.com/OfirGavish). Download **one skill ZIP** from the catalog, not GitHub's **Code > Download ZIP**, which contains the whole repository. For local, folder-based installation, copy the complete skill folder, not just its `SKILL.md`.
 
-| Skill | What it does | Download |
-|---|---|---|
-| [PowerPoint Transitions](.github/skills/powerpoint-transitions) | Choose classic transitions, automatically matched objects, or both. Animate shared objects across slides with native PowerPoint Morph. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/powerpoint-transitions.zip) |
-| [NOVA Deck Designer](.github/skills/nova-deck-designer) | Build an editable presentation from four English/Hebrew, dark/light PowerPoint templates. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/nova-deck-designer.zip) |
-| [Bilingual Multi-Template Deck Builder](.github/skills/bilingual-multi-template-deck-builder) | Portable edition of the NOVA builder with the same templates, renderer, and example inputs. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/bilingual-multi-template-deck-builder.zip) |
-| [Hebrew-English Bidi](.github/skills/hebrew-english-bidi) | Format mixed RTL/LTR text correctly in Office documents, Markdown, HTML, and other formats. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/hebrew-english-bidi.zip) |
-| [Copilot Chat Recovery](.github/skills/copilot-chat-recovery) | Reconstruct a readable transcript from an authorized Purview export; does not restore the chat UI. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/copilot-chat-recovery-skill.zip) |
-| [Cowork / Scout Chat Recovery](.github/skills/cowork-copilot-chat-recovery) | Recovery edition for authorized browser-assisted export and offline reconstruction. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/cowork-copilot-chat-recovery-skill.zip) |
-| [Calendar Sync Automation](.github/skills/calendar-sync-automation) | Clawpilot instructions for syncing Google Calendar and Outlook using ICS. Requires authorized browser, calendar, and scheduling capabilities; installing the skill doesn't enable those tools. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/calendar-sync-automation.zip) |
+## Choose a skill for your platform
+
+The **Platform / agent** column lists intended hosts, not a guarantee of tool access. For example, an agent that can read instructions but can't edit a presentation can provide a transition plan, not an edited deck.
+
+| Skill | Platform / agent | What it does | Download |
+|---|---|---|---|
+| [PowerPoint Transitions](.github/skills/powerpoint-transitions) | Microsoft 365 Copilot Chat, Cowork, Autopilot, Scout, Copilot Studio (Microsoft Copilot harness), and GitHub Copilot in VS Code; Microsoft Copilot Code via an explicit local-folder workflow. [Host guide](.github/skills/powerpoint-transitions/references/hosts.md) | Choose classic transitions, automatically matched objects, or both. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/powerpoint-transitions.zip) |
+| [NOVA Deck Designer](.github/skills/nova-deck-designer) | Copilot in PowerPoint | Build an editable deck from four English/Hebrew, dark/light templates. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/nova-deck-designer.zip) |
+| [Bilingual Multi-Template Deck Builder](.github/skills/bilingual-multi-template-deck-builder) | Cowork, Copilot Studio (Microsoft Copilot harness), or Scout | Build from the same NOVA templates outside PowerPoint. Requires native template-editing tools or Python, plus file output. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/bilingual-multi-template-deck-builder.zip) |
+| [Hebrew-English Bidi](.github/skills/hebrew-english-bidi) | Copilot in PowerPoint or GitHub Copilot in VS Code; other skill-capable editors depend on their file tools. | Fix mixed right-to-left and left-to-right text without reversing or translating it. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/hebrew-english-bidi.zip) |
+| [Copilot Chat Recovery](.github/skills/copilot-chat-recovery) | Microsoft 365 Copilot Chat or an agent built with Agent Builder | Guides a manual Purview export, then reconstructs a transcript from the uploaded ZIP. Does not restore the chat UI. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/copilot-chat-recovery-skill.zip) |
+| [Cowork / Scout Chat Recovery](.github/skills/cowork-copilot-chat-recovery) | Cowork or Microsoft Scout | Uses authorized browser tools to assist with the Purview export, or accepts an existing export for offline reconstruction. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/cowork-copilot-chat-recovery-skill.zip) |
+| [Calendar Sync Automation](.github/skills/calendar-sync-automation) | Clawpilot with authorized browser, WorkIQ calendar tools, and scheduling | Sync Google Calendar and Outlook using ICS. Installing the skill doesn't grant calendar access. | [ZIP](https://github.com/OfirGavish/copilot-skills/raw/refs/heads/main/packages/calendar-sync-automation.zip) |
 
 ## Start with PowerPoint Transitions
 
