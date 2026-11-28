@@ -24,6 +24,45 @@ run = shared["run"]
 class PortableTests(unittest.TestCase):
     setUp = CompareTests.setUp
 
+    def test_explicit_morph_chain_accepts_assigned_and_original_names(self):
+        source = self.src.read_bytes()
+        for mode in ("objects", "both"):
+            for label in ("!!label", "Box 2"):
+                with self.subTest(mode=mode, label=label):
+                    self.plan.write_text(json.dumps([
+                        {"slide": 2, "effect": "morph", "anchors": [
+                            {"from": "Box 1", "to": "Box 2", "name": "!!label"}]},
+                        {"slide": 3, "effect": "morph", "anchors": [
+                            {"from": label, "to": "Box 3", "name": "!!label"}]},
+                    ]), encoding="utf-8")
+                    out = self.root / f"{mode}-{label}.pptx"
+                    run("apply", self.src, self.plan, out, "--mode", mode)
+                    for slide in list(Presentation(out).slides)[:3]:
+                        bound = [s for s in slide.shapes if s.name == "!!label"]
+                        self.assertEqual([s.text for s in bound], ["Forecast"])
+                    for i in (2, 3):
+                        effects = json.loads(run("inspect", out, "--slide", i))["transition_branches"]
+                        self.assertEqual([e["effect"] for e in effects], ["morph", "fade"])
+        self.assertEqual(self.src.read_bytes(), source)
+
+    def test_chain_rejects_missing_or_ambiguous_names_without_output(self):
+        deck = Presentation(self.src)
+        deck.slides[2].shapes[0].name = "Box 3"  # another shape already has this name
+        deck.save(self.src)
+        source = self.src.read_bytes()
+        for target, count in (("Missing label", 0), ("Box 3", 2)):
+            with self.subTest(target=target):
+                self.plan.write_text(json.dumps([
+                    {"slide": 2, "effect": "morph", "anchors": [
+                        {"from": "Box 1", "to": "Box 2", "name": "!!label"}]},
+                    {"slide": 3, "effect": "morph", "anchors": [
+                        {"from": "!!label", "to": target, "name": "!!label"}]},
+                ]), encoding="utf-8")
+                error = run("apply", self.src, self.plan, self.out, "--mode", "both", ok=False)
+                self.assertIn(f"{target!r} on the to slide, found {count}", error)
+                self.assertFalse(self.out.exists())
+        self.assertEqual(self.src.read_bytes(), source)
+
     def layout(self, frame=True, different_shape=False):
         deck = Presentation()
         for i in range(2):
