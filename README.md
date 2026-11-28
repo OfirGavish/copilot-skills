@@ -41,8 +41,6 @@ The imports below are copies, not redirects or live mirrors. Their original repo
 | [copilot-chat-recovery-skills @ c338347](https://github.com/OfirGavish/copilot-chat-recovery-skills/tree/c33834766aa6b164aded43324f4a23f60c7fc0dc) | Both runtime folders, including bundled scripts, installation instructions and third-party notices. Source folders here use their manifest names; ZIPs retain their upstream filenames. |
 | [calendar-sync-automation-skill @ ea5ca4b](https://github.com/OfirGavish/calendar-sync-automation-skill/tree/ea5ca4b53c255e9821b376ead682d4da5827d796) | Original Clawpilot instructions given a standard `SKILL.md` name and discovery frontmatter, plus the original MIT license. |
 
-The NOVA skills were **originally created by Ofir Gavish**. See their included `LICENSE.txt` for redistribution terms. There is no blanket license change for the collection: preserve each skill's applicable notices.
-
 ## Maintain the collection
 
 Edit or add a skill under `.github/skills/<name>/`. Stage its intended runtime files, run `python tools/package_skills.py`, and commit the source with its updated ZIP. The packager reads tracked paths (excluding skill tests), so temporary untracked files aren't distributed. Use the upstream sources above when refreshing an imported skill.
