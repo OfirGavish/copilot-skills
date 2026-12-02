@@ -48,7 +48,7 @@ Try: **“Use Bilingual Multi-Template Deck Builder to create a new Hebrew, ligh
 
 Try: **"Use PowerPoint Transitions Portable in Both mode. Follow the cards as they reflow between slides; leave slides without a meaningful match alone unless a classic transition helps. Return an editable copy."** If you don't choose a mode, the skill asks first. RTL text cleanup is separate and opt-in.
 
-The author tested the current portable ZIP in **Cowork** and **Microsoft Scout** and confirmed it worked in both. The recorded **Copilot Studio** Preview test used the earlier editor; a Studio run with the current ZIP has not been confirmed. Copilot Chat is a target in this catalog, not a platform label in the CAT submission.
+The author confirmed the portable **1.0.1** ZIP worked in **Cowork** and **Microsoft Scout**. Version **1.0.2** corrects duplicate-name matching and has been regression-tested locally. The recorded **Copilot Studio** Preview test used the earlier editor. Copilot Chat is a target in this catalog, not a platform label in the CAT submission.
 
 ## What goes in a skill?
 

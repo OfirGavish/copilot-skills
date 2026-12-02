@@ -1,4 +1,5 @@
 """Use PORTABLE_TEST_EDITOR to run this suite against an extracted install ZIP."""
+import io
 import json
 import os
 import runpy
@@ -23,6 +24,45 @@ run = shared["run"]
 
 class PortableTests(unittest.TestCase):
     setUp = CompareTests.setUp
+
+    def test_duplicate_names_do_not_make_repeated_content_unique(self):
+        image = Presentation(self.src).slides[0].shapes[0].image.blob
+        for signal in ("text", "image"):
+            with self.subTest(signal=signal):
+                deck = Presentation()
+                for names in (("Shape 1", "Shape 7", "Shape 7"), ("Shape 8", "Shape 2", "Shape 8")):
+                    slide = deck.slides.add_slide(deck.slide_layouts[6])
+                    for x, name in enumerate(names):
+                        if signal == "text":
+                            obj = slide.shapes.add_textbox(Inches(x*2), Inches(1), Inches(1), Inches(1))
+                            obj.text = "Next"
+                        else:
+                            obj = slide.shapes.add_picture(io.BytesIO(image), Inches(x*2), Inches(1))
+                        obj.name = name
+                deck.save(self.src)
+                report = json.loads(run("compare", self.src))
+                self.assertEqual(report["plan"], [])
+                self.assertIn(signal, [q["evidence"] for q in report["pairs"][0]["nonunique_examples"]])
+
+    def test_only_addressable_objects_with_unique_text_are_bound(self):
+        deck = Presentation()
+        for i, names in enumerate((("Shape 1", "Shape 7", "Shape 7", "Shape 3"),
+                                   ("Shape 1", "Shape 4", "Shape 5", "Shape 6"))):
+            slide = deck.slides.add_slide(deck.slide_layouts[6])
+            header = slide.shapes.add_textbox(Inches(1), Inches(0), Inches(3), Inches(.4))
+            header.name, header.text = "Frame", "Workshop"
+            labels = ("Next", "Next" if i == 0 else "Other", "Caption", "Forecast")
+            for x, (name, label) in enumerate(zip(names, labels)):
+                obj = slide.shapes.add_textbox(Inches(x*2+i), Inches(1), Inches(1), Inches(1))
+                obj.name, obj.text = name, label
+        deck.save(self.src)
+        report = json.loads(run("compare", self.src, "--plan", self.plan))
+        self.assertEqual(report["pairs"][0]["layout_matches"], [])
+        entry, = report["plan"]
+        self.assertEqual([(a["from"], a["to"]) for a in entry["anchors"]], [("Shape 3", "Shape 6")])
+        run("apply", self.src, self.plan, self.out, "--mode", "objects")
+        for slide in Presentation(self.out).slides:
+            self.assertEqual([s.text for s in slide.shapes if s.name.startswith("!!")], ["Forecast"])
 
     def test_explicit_morph_chain_accepts_assigned_and_original_names(self):
         source = self.src.read_bytes()
